@@ -108,4 +108,12 @@ describe('PromiseMap', () => {
       .then(() => map.get('foo'))
       .then(fooValue => expect(fooValue).toEqual(42));
   });
+
+  it('supports keys that shadow Object.prototype.hasOwnProperty', () => {
+    const map = new PromiseMap();
+    map.resolveKey('hasOwnProperty', 42);
+    return Promise.resolve()
+      .then(() => map.get('hasOwnProperty'))
+      .then(value => expect(value).toEqual(42));
+  });
 });

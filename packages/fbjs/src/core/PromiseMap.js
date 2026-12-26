@@ -43,11 +43,13 @@ class PromiseMap<Tvalue, Treason> {
   }
 }
 
+const hasOwnProperty = Object.prototype.hasOwnProperty;
+
 function getDeferred(
   entries: {[key: string]: Deferred<any, any>},
   key: string
 ): Deferred<any, any> {
-  if (!entries.hasOwnProperty(key)) {
+  if (!hasOwnProperty.call(entries, key)) {
     entries[key] = new Deferred();
   }
   return entries[key];
